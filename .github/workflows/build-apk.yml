@@ -23,12 +23,19 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.9"
-      - name: Build debug APK
-        run: gradle --no-daemon assembleDebug
-      - name: Upload APK
+      - name: Build Full and Lite APKs
+        run: gradle --no-daemon assembleFullDebug assembleLiteDebug
+      - name: Upload Full APK
         uses: actions/upload-artifact@v4
         with:
-          name: Wheel-of-Fortune-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: Wheel-Full-APK
+          path: app/build/outputs/apk/full/debug/app-full-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload Lite APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Wheel-Lite-APK
+          path: app/build/outputs/apk/lite/debug/app-lite-debug.apk
           if-no-files-found: error
           retention-days: 30
