@@ -97,7 +97,7 @@ public class ClassicActivity extends Activity {
             float top = h*0.72f;
             drawButton(c, w*0.08f, top, w*0.92f, top+48, "КРУТИТЬ");
             drawButton(c, w*0.08f, top+58, w*0.47f, top+104, "ДОБАВИТЬ");
-            drawButton(c, w*0.53f, top+58, w*0.92f, top+104, "УДАЛИТЬ РЕЗУЛЬТАТ");
+            drawButton(c, w*0.53f, top+58, w*0.92f, top+104, "СПИСОК / УДАЛИТЬ");
             p.setColor(Color.DKGRAY); p.setTextSize(16); p.setFakeBoldText(false);
             String line = result.length()==0 ? "Вариантов: "+items.size() : "Результат: "+result;
             c.drawText(line, w/2, Math.min(h-15, top+132), p);
@@ -116,7 +116,7 @@ public class ClassicActivity extends Activity {
             float top=h*0.72f;
             if (y>=top && y<=top+48 && x>w*0.08f && x<w*0.92f) spin();
             else if (y>=top+58 && y<=top+104) {
-                if (x<w*0.5f) addItem(); else removeResult();
+                if (x<w*0.5f) addItem(); else manageItems();
             }
             return true;
         }
@@ -160,6 +160,42 @@ public class ClassicActivity extends Activity {
                         else Toast.makeText(ClassicActivity.this,"Нужно слово; максимум 100 вариантов",Toast.LENGTH_SHORT).show();
                     }
                 }).setNegativeButton("Отмена",null).show();
+        }
+
+
+        private void manageItems() {
+            if (items.size() == 0) {
+                Toast.makeText(ClassicActivity.this,"Список пуст. Добавьте вариант.",Toast.LENGTH_SHORT).show();
+                return;
+            }
+            final String[] labels = items.toArray(new String[items.size()]);
+            new AlertDialog.Builder(ClassicActivity.this)
+                .setTitle("Выберите вариант для удаления")
+                .setItems(labels, new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, final int which) {
+                        if (which < 0 || which >= items.size()) return;
+                        final String selected = items.get(which);
+                        new AlertDialog.Builder(ClassicActivity.this)
+                            .setTitle("Удалить вариант?")
+                            .setMessage(selected)
+                            .setPositiveButton("Удалить", new DialogInterface.OnClickListener() {
+                                public void onClick(DialogInterface d, int w) {
+                                    if (which < items.size() && items.get(which).equals(selected)) {
+                                        items.remove(which);
+                                    } else {
+                                        items.remove(selected);
+                                    }
+                                    if (selected.equals(result)) result = "";
+                                    save();
+                                    invalidate();
+                                }
+                            })
+                            .setNegativeButton("Отмена", null)
+                            .show();
+                    }
+                })
+                .setNegativeButton("Закрыть", null)
+                .show();
         }
 
         private void removeResult() {
