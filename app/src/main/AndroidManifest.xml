@@ -2,7 +2,7 @@
     <application
         android:icon="@drawable/ic_wheel"
         android:allowBackup="true"
-        android:label="Колесо фортуны"
+        android:label="Колесо фортуны Full"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">
         <activity
