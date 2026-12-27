@@ -7,6 +7,17 @@ android {
     namespace = "com.timur588213.wheel"
     compileSdk = 35
 
+    flavorDimensions += "edition"
+
+    productFlavors {
+        create("full") { dimension = "edition" }
+        create("lite") {
+            dimension = "edition"
+            applicationIdSuffix = ".lite"
+            versionNameSuffix = "-lite"
+        }
+    }
+
     defaultConfig {
         applicationId = "com.timur588213.wheel"
         minSdk = 23
