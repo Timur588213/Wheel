@@ -16,6 +16,13 @@ android {
             applicationIdSuffix = ".lite"
             versionNameSuffix = "-lite"
         }
+        create("classic") {
+            dimension = "edition"
+            applicationIdSuffix = ".classic"
+            versionNameSuffix = "-classic"
+            minSdk = 9
+            targetSdk = 25
+        }
     }
 
     defaultConfig {
