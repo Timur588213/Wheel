@@ -41,7 +41,7 @@ public class ClassicActivity extends Activity {
         private long spinStart = 0L;
         private boolean spinning = false;
         private String result = "";
-        private float wheelCx, wheelCy, radius;
+        private float wheelCx, wheelCy, radius;\n        private float uiScale = 1f;\n        private float textScale = 1f;
         private RectF wheelRect = new RectF();
 
         WheelView() {
@@ -69,7 +69,7 @@ public class ClassicActivity extends Activity {
             float w = getWidth(), h = getHeight();
             c.drawColor(Color.rgb(245,245,245));
             p.setColor(Color.rgb(65,65,65)); p.setTextAlign(Paint.Align.CENTER);
-            p.setTextSize(25); p.setFakeBoldText(true);
+            p.setTextSize(25 * textScale); p.setFakeBoldText(true);
             c.drawText("Колесо фортуны", w/2, 38, p);
             wheelCx = w/2; wheelCy = h*0.39f;
             radius = Math.min(w*0.39f, h*0.29f);
@@ -81,7 +81,7 @@ public class ClassicActivity extends Activity {
                     c.drawArc(wheelRect, angle+i*sweep, sweep+1f, true, p);
                     c.save();
                     c.rotate(angle+(i+0.5f)*sweep, wheelCx, wheelCy);
-                    p.setColor(Color.WHITE); p.setTextSize(Math.max(11f, Math.min(17f, radius*0.13f)));
+                    p.setColor(Color.WHITE); p.setTextSize(Math.max(11f * textScale, Math.min(17f * textScale, radius*0.13f)));
                     p.setFakeBoldText(true); p.setTextAlign(Paint.Align.RIGHT);
                     String label=items.get(i);
                     if (label.length()>16) label=label.substring(0,15)+"…";
@@ -106,8 +106,8 @@ public class ClassicActivity extends Activity {
         private void drawButton(Canvas c,float l,float t,float r,float b,String text) {
             p.setColor(Color.rgb(66,133,244)); c.drawRoundRect(new RectF(l,t,r,b),7,7,p);
             p.setColor(Color.WHITE); p.setTextAlign(Paint.Align.CENTER);
-            p.setTextSize(15); p.setFakeBoldText(true);
-            c.drawText(text,(l+r)/2,(t+b)/2+5,p);
+            p.setTextSize(16 * textScale); p.setFakeBoldText(true);
+            c.drawText(text,(l+r)/2,(t+b)/2+5 * uiScale,p);
         }
 
         @Override public boolean onTouchEvent(MotionEvent e) {
